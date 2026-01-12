@@ -1,49 +1,63 @@
 import { Injectable } from '@angular/core';
 import { Product } from './product';
 import { HttpClient } from '@angular/common/http';
-import { Observable } from 'rxjs';
+import { Observable, map, forkJoin } from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
 })
 export class ProductService {
 
-/*
-  private products: Product[] = [
-    {id: 1, name : "TV OLED Philips", price: 899.99},
-    {id: 2, name : "TV OLED Samsung", price: 999.99, discount: 10},
-    {id: 3, name : "TV OLED LG", price: 1099.99},
-  ]
-*/
-
   constructor(private http: HttpClient) { }
 
   retrieveProducts(): Observable<Product[]> {
-    /*
-    return this.products;
-    */
-
-    return this.http.get<Product[]>('/api/products.json');
+    return this.http.get<{ bikes: any[] }>('/api/bikes.json').pipe(
+      map(response => response.bikes.map((item, index) => this.mapToProduct(item, index, 'bikes')))
+    );
   }
 
-  retrieveProduct(id: number): Observable<Product> {
+  retrieveAccessories(): Observable<Product[]> {
+    return this.http.get<any[]>('/api/accessories.json').pipe(
+      map(items => items.map((item, index) => this.mapToProduct(item, index, 'accessories')))
+    );
+  }
 
-    return this.http.get<Product>(`/api/product_${id}.json`);
+  retrieveAllProducts(): Observable<Product[]> {
+    return forkJoin([this.retrieveProducts(), this.retrieveAccessories()]).pipe(
+      map(([bikes, accessories]) => [...bikes, ...accessories])
+    );
+  }
 
-    /*
-    let result: Product = {id: 0, name: "", price: 0};
-
-    for ( let product of this.products) {
-
-      if (product.id == id) {
-
-        result = product;
-
-        break;
-      }
+  retrieveProduct(id: number, type: 'bikes' | 'accessories' = 'bikes'): Observable<Product> {
+    if (type === 'bikes') {
+      return this.retrieveProducts().pipe(
+        map(products => products.find(p => p.id === id) || this.getEmptyProduct())
+      );
+    } else {
+      return this.retrieveAccessories().pipe(
+        map(products => products.find(p => p.id === id) || this.getEmptyProduct())
+      );
     }
+  }
 
-    return result;
-    */
+  private mapToProduct(item: any, index: number, type: string): Product {
+    // Generate ID based on index + type offset to avoid collision
+    // Bikes: 1-99, Accessories: 101-199
+    const id = type === 'bikes' ? index + 1 : index + 101;
+
+    return {
+      id: id,
+      name: item.name,
+      category: item.category || (type === 'bikes' ? 'Vélo' : 'Accessoire'),
+      description: item.description,
+      price: item.price,
+      imageUrl: item.imageUrl,
+      discount: item.discount
+    };
+  }
+
+  private getEmptyProduct(): Product {
+    return { id: 0, name: 'Not Found', category: '', description: '', price: 0 };
   }
 }
+

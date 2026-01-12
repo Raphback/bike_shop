@@ -1,6 +1,72 @@
-<h2>Products List</h2>
-<ul>
-@for (item of products; track item) {
-    <app-product-detail [product]="item"></app-product-detail>
-}
-</ul>
+<div class="catalog-layout">
+    <aside class="filters-sidebar">
+        <h3>Filters</h3>
+
+        <div class="filter-group">
+            <label>Search</label>
+            <input type="text" [(ngModel)]="filterName" (ngModelChange)="applyFilters()" placeholder="Product name...">
+        </div>
+
+        <div class="filter-group">
+            <label>Type</label>
+            <div class="radio-group">
+                <label>
+                    <input type="radio" name="type" [(ngModel)]="filterType" value="all" (change)="applyFilters()"> All
+                </label>
+                <label>
+                    <input type="radio" name="type" [(ngModel)]="filterType" value="bikes" (change)="applyFilters()">
+                    Bikes
+                </label>
+                <label>
+                    <input type="radio" name="type" [(ngModel)]="filterType" value="accessories"
+                        (change)="applyFilters()"> Accessories
+                </label>
+            </div>
+        </div>
+
+        <div class="filter-group">
+            <label>Price Range: {{ filterMinPrice }} € - {{ filterMaxPrice }} €</label>
+            <div class="range-slider">
+                <input type="range" [(ngModel)]="filterMinPrice" (input)="applyFilters()" min="0" max="3000" step="10">
+                <input type="range" [(ngModel)]="filterMaxPrice" (input)="applyFilters()" min="0" max="3000" step="10">
+            </div>
+        </div>
+    </aside>
+
+    <main class="catalog-content">
+        <h2>{{ title }}</h2>
+
+        <div class="bikes-grid">
+            @for (bike of products; track bike.id) {
+            <div class="bike-card">
+                <div class="bike-header">
+                    <h3>{{ bike.name }}</h3>
+                    <span class="category-badge">{{ bike.category }}</span>
+                </div>
+
+                <p class="description">{{ bike.description }}</p>
+
+                <div class="bike-footer">
+                    <div class="price-section">
+                        <span *ngIf="bike.discount" class="original-price">{{ bike.price.toFixed(2) }} €</span>
+                        <span class="current-price">
+                            {{ bike.discount ? (bike.price * (1 - bike.discount / 100)).toFixed(2) :
+                            bike.price.toFixed(2)
+                            }} €
+                        </span>
+                        <span *ngIf="bike.discount" class="discount-badge">-{{ bike.discount }}%</span>
+                    </div>
+
+                    <div class="actions">
+                        <a [routerLink]="getDetailLink(bike)" class="btn-details">View Details</a>
+                        <button (click)="addToCart(bike)" class="btn-add-cart">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            }
+            <div *ngIf="products.length === 0" class="no-results">
+                No products found matching your filters.
+            </div>
+        </div>
+    </main>
+</div>

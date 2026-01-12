@@ -11,5 +11,5 @@ import { RouterLink } from '@angular/router';
 })
 export class ProductDetailComponent {
 
-  @Input() product: Product = { id:0, name: "", price: 0};
+  @Input() product: Product = { id: 0, name: "", category: "", description: "", price: 0 };
 }

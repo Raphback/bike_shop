@@ -1,0 +1,18 @@
+<header class="header">
+    <div class="header-content">
+        <div class="logo">
+            <a routerLink="/catalog" class="logo-link">
+                <img src="/images/logo/logo.png" alt="BikeShop Logo" class="logo-image">
+            </a>
+        </div>
+
+        <nav class="navigation">
+            <a routerLink="/catalog" routerLinkActive="active">Catalog</a>
+            <a routerLink="/contact" routerLinkActive="active">Contact</a>
+            <a routerLink="/cart" routerLinkActive="active" class="cart-link">
+                Cart
+                <span *ngIf="cartItemCount > 0" class="cart-badge">{{ cartItemCount }}</span>
+            </a>
+        </nav>
+    </div>
+</header>

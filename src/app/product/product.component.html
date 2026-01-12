@@ -1,10 +1,38 @@
-<h2>Product</h2>
-<p>
-{{ product.name }} - {{ product.price }}&euro; 
-@if (product.discount) {
-    <em> &#9888; -{{ product.discount }}% &#9888; </em>
-} 
-</p>
-<p>
-    <a routerLink="" routerLinkActive="active" ariaCurrentWhenActive="page">Back to list</a> 
-</p>
+<div class="product-detail-container">
+    <div class="product-detail">
+        <div class="product-header">
+            <h2>{{ product.name }}</h2>
+            <span class="category-badge">{{ product.category }}</span>
+        </div>
+
+        <div class="product-content">
+            <div class="product-image-section">
+                <img *ngIf="product.imageUrl" [src]="product.imageUrl" [alt]="product.name" class="product-image">
+                <div *ngIf="!product.imageUrl" class="no-image">No image available</div>
+            </div>
+
+            <div class="product-details-section">
+                <div class="product-info">
+                    <h3>Description</h3>
+                    <p class="description">{{ product.description }}</p>
+                </div>
+
+                <div class="product-purchase">
+                    <div class="price-section">
+                        <div class="prices">
+                            <span *ngIf="product.discount" class="original-price">{{ product.price.toFixed(2) }}
+                                €</span>
+                            <span class="current-price">{{ getDiscountedPrice().toFixed(2) }} €</span>
+                        </div>
+                        <span *ngIf="product.discount" class="discount-badge">-{{ product.discount }}% OFF</span>
+                    </div>
+
+                    <div class="actions">
+                        <button (click)="addToCart()" class="btn-add-cart">Add to Cart</button>
+                        <a routerLink="/" class="btn-back">Back to Catalog</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,32 @@
+{
+    "bikes": [
+        {
+            "name": "Vélo de route Carbon Pro",
+            "category": "route",
+            "description": "Vélo de route léger en carbone, idéal pour les longues distances et la compétition.",
+            "price": 2499.99,
+            "imageUrl": "/images/bikes/road_bike.png"
+        },
+        {
+            "name": "VTT Trail Explorer",
+            "category": "vtt",
+            "description": "VTT tout-suspendu conçu pour les sentiers techniques et les terrains accidentés.",
+            "price": 1799.50,
+            "imageUrl": "/images/bikes/mountain_bike.png"
+        },
+        {
+            "name": "Vélo électrique Urban City",
+            "category": "Electrique",
+            "description": "Vélo électrique confortable pour les déplacements urbains quotidiens.",
+            "price": 2190.00,
+            "imageUrl": "/images/bikes/electric_bike.png"
+        },
+        {
+            "name": "Gravel Adventure X",
+            "category": "gravel",
+            "description": "Vélo gravel polyvalent, adapté aussi bien à la route qu’aux chemins.",
+            "price": 1599.00,
+            "imageUrl": "/images/bikes/gravel_bike.png"
+        }
+    ]
+}

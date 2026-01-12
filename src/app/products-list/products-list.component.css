@@ -1,0 +1,288 @@
+.catalog-layout {
+    display: flex;
+    gap: 2rem;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 2rem;
+    align-items: flex-start;
+}
+
+.filters-sidebar {
+    width: 280px;
+    flex-shrink: 0;
+    background: white;
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    position: sticky;
+    top: 110px;
+    /* Offset for sticky header */
+}
+
+.filters-sidebar h3 {
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+    color: #2c3e50;
+    font-size: 1.25rem;
+    border-bottom: 2px solid #ecf0f1;
+    padding-bottom: 0.5rem;
+}
+
+.filter-group {
+    margin-bottom: 1.5rem;
+}
+
+.filter-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: #34495e;
+    font-size: 0.95rem;
+}
+
+.filter-group input[type="text"] {
+    width: 100%;
+    padding: 0.6rem;
+    border: 1px solid #bdc3c7;
+    border-radius: 6px;
+    font-size: 1rem;
+}
+
+.radio-group {
+    background: #f8f9fa;
+    padding: 0.75rem;
+    border-radius: 6px;
+}
+
+.radio-group label {
+    display: flex;
+    align-items: center;
+    font-weight: normal;
+    margin-bottom: 0.5rem;
+    cursor: pointer;
+    font-size: 0.95rem;
+    color: #555;
+}
+
+.radio-group label:last-child {
+    margin-bottom: 0;
+}
+
+.radio-group input {
+    margin-right: 0.75rem;
+    accent-color: #5a6c57;
+}
+
+.catalog-content {
+    flex: 1;
+}
+
+.catalog-content h2 {
+    margin-top: 0;
+    font-size: 2rem;
+    color: #2c3e50;
+    margin-bottom: 2rem;
+}
+
+.bikes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.bike-card {
+    background: white;
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+    display: flex;
+    flex-direction: column;
+}
+
+.bike-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+}
+
+.bike-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1rem;
+    gap: 1rem;
+}
+
+.bike-header h3 {
+    margin: 0;
+    font-size: 1.25rem;
+    color: #2c3e50;
+    flex: 1;
+}
+
+.category-badge {
+    background: #34495e;
+    color: white;
+    padding: 0.3rem 0.6rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    white-space: nowrap;
+    text-transform: capitalize;
+}
+
+.description {
+    color: #555;
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+    flex: 1;
+    font-size: 0.95rem;
+}
+
+.bike-footer {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.price-section {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.original-price {
+    text-decoration: line-through;
+    color: #999;
+    font-size: 0.9rem;
+}
+
+.current-price {
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: #5a6c57;
+}
+
+.discount-badge {
+    background: #c87941;
+    color: white;
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: bold;
+}
+
+.actions {
+    display: flex;
+    gap: 0.75rem;
+}
+
+.btn-details,
+.btn-add-cart {
+    flex: 1;
+    padding: 0.6rem;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: all 0.3s;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn-details {
+    background: #7f8c8d;
+    color: white;
+}
+
+.btn-details:hover {
+    background: #6c7a7b;
+}
+
+.btn-add-cart {
+    background: #5a6c57;
+    color: white;
+}
+
+.btn-add-cart:hover {
+    background: #4a5c47;
+    transform: scale(1.02);
+}
+
+.no-results {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 3rem;
+    color: #7f8c8d;
+    font-size: 1.2rem;
+    background: #f8f9fa;
+    border-radius: 12px;
+}
+
+@media (max-width: 900px) {
+    .catalog-layout {
+        flex-direction: column;
+        padding: 1rem;
+    }
+
+    .filters-sidebar {
+        width: 100%;
+        position: static;
+        margin-bottom: 2rem;
+    }
+
+    .bikes-grid {
+        grid-template-columns: 1fr;
+    }
+}
+.price-inputs {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.price-control label {
+    font-size: 0.85rem;
+    color: #7f8c8d;
+}
+
+/* Dual Range Slider Styles */
+.range-slider {
+    position: relative;
+    width: 100%;
+    height: 30px;
+    margin-top: 10px;
+}
+
+.range-slider input[type='range'] {
+    position: absolute;
+    width: 100%;
+    pointer-events: none;
+    -webkit-appearance: none;
+    z-index: 2;
+    height: 10px;
+    opacity: 1;
+    background: none; /* Transparent background */
+}
+
+.range-slider input[type='range']::-webkit-slider-thumb {
+    pointer-events: all;
+    width: 16px;
+    height: 16px;
+    -webkit-appearance: none;
+    background-color: #5a6c57;
+    border-radius: 50%;
+    box-shadow: 0 0 2px rgba(0,0,0,0.5);
+    cursor: pointer;
+    margin-top: -6px; /* Center thumb on track */
+}
+
+.range-slider input[type='range']::-webkit-slider-runnable-track {
+    width: 100%;
+    height: 4px;
+    background: #ced4da; /* Grey background for entire track */
+    border-radius: 2px;
+}

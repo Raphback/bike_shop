@@ -1,5 +1,0 @@
-[
-    {"id": 1, "name" : "TV OLED Philips", "price": 899.99},
-    {"id": 2, "name" : "TV OLED Samsung", "price": 999.99, "discount": 10},
-    {"id": 3, "name" : "TV OLED LG", "price": 1099.99}
-]
